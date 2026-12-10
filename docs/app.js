@@ -36,6 +36,20 @@
     io.observe(el);
   });
 
+  // ---- planos: mês a mês x anual com bônus ----
+  const plans = document.querySelector('.plans');
+  const ANUAL = { 'Roldy Mensal': 'o Roldy Mensal anual com o bônus do check-up (12x de R$ 21,62)', 'Roldy Completo': 'o Roldy Completo anual com o bônus do check-up (12x de R$ 31,62)' };
+  const MES = { 'Roldy Mensal': 'o Roldy Mensal (R$ 29,70/mês)', 'Roldy Completo': 'o Roldy Completo (R$ 39,70/mês)' };
+  document.querySelectorAll('.bill-opt').forEach(b => b.addEventListener('click', () => {
+    const ano = b.dataset.bill === 'ano';
+    document.querySelectorAll('.bill-opt').forEach(x => x.setAttribute('aria-pressed', x === b));
+    plans.classList.toggle('anual', ano);
+    if (wa) document.querySelectorAll('.js-plan').forEach(a => {
+      const msg = 'Olá, Roldy! Quero assinar ' + (ano ? ANUAL : MES)[a.dataset.plan] + '.';
+      a.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(msg);
+    });
+  }));
+
   // ---- cartões que viram (MIP / DFI) ----
   document.querySelectorAll('.flip').forEach(b => b.addEventListener('click', () => {
     const on = b.classList.toggle('is-flipped');
