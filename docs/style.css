@@ -285,3 +285,14 @@ p{margin:0 0 14px}
 .launch{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 4px;font-size:14px;color:#b9cbe6}
 .launch-tag{background:var(--gold);color:var(--navy);font-weight:800;font-size:12px;padding:3px 10px;border-radius:99px}
 .launch s{color:#fff;opacity:.75}
+
+/* ---------- outros ramos ---------- */
+.ramos{background:var(--ice)}
+.ramos-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,1.8vw,22px)}
+@media (max-width:1000px){.ramos-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:620px){.ramos-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ramo:last-child{grid-column:1/-1}}
+.ramo{display:flex;flex-direction:column;gap:6px;background:#fff;border-radius:var(--r);padding:22px 20px;box-shadow:0 24px 40px -30px rgba(10,37,64,.55)}
+.ramo svg{width:58px;height:auto;margin-bottom:6px;transform:translateZ(40px)}
+.ramo b{font-size:19px;transform:translateZ(26px)}
+.ramo span{font-size:14.5px;line-height:1.45;color:var(--mute)}
+.ramos-cta{margin-top:clamp(24px,3.4vw,36px)}
